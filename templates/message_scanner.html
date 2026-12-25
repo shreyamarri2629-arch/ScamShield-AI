@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Message Scanner{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 data-i18n="msg_page_title">{{ t.msg_page_title }}</h1>
+  <p data-i18n="msg_page_subtitle">{{ t.msg_page_subtitle }}</p>
+</div>
+
+<div class="notice-banner" data-i18n="privacy_notice">{{ t.privacy_notice }}</div>
+
+<div class="scanner-grid">
+  <!-- Input Panel -->
+  <section class="card">
+    <form id="message-scan-form" novalidate>
+      <div id="message-error" class="error-alert hidden" role="alert"></div>
+
+      <div class="form-group">
+        <label for="message-channel" class="form-label" data-i18n="msg_channel_label">{{ t.msg_channel_label }}</label>
+        <select id="message-channel" class="form-control">
+          <option value="sms">SMS</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="email">Email</option>
+          <option value="loan">Loan / Finance Offer</option>
+          <option value="job">Job / Task Offer</option>
+          <option value="general">Other / General</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message-input" class="form-label">
+          <span data-i18n="msg_input_label">{{ t.msg_input_label }}</span>
+          <span class="char-count" id="message-char-count">0 / 5000</span>
+        </label>
+        <textarea
+          id="message-input"
+          class="form-control"
+          maxlength="5000"
+          data-i18n-placeholder="msg_input_placeholder"
+          placeholder="{{ t.msg_input_placeholder }}"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="message-scan-btn" class="btn btn-primary" data-i18n="btn_analyze">{{ t.btn_analyze }}</button>
+        <button type="button" id="message-clear-btn" class="btn btn-ghost" data-i18n="btn_clear">{{ t.btn_clear }}</button>
+      </div>
+    </form>
+
+    <div class="samples-bar">
+      <p class="samples-title" data-i18n="btn_try_sample">{{ t.btn_try_sample }}</p>
+      <div class="sample-chips">
+        {% for item in demo_samples.messages %}
+        <button
+          type="button"
+          class="sample-chip"
+          data-sample-msg="{{ item.text }}"
+          data-sample-channel="{{ item.channel }}"
+        >
+          <span class="sample-tag {{ item.tag }}">{{ item.tag }}</span>
+          <span>{{ item.label }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Result Panel -->
+  <section class="card" id="message-result-container" aria-live="polite">
+    <div class="result-placeholder">
+      <div class="icon-circle" aria-hidden="true">&#128737;</div>
+      <h3 style="margin: 0 0 6px; color: var(--text-primary);">Ready to Analyze</h3>
+      <p style="margin: 0;">Paste a suspicious message or click any demo sample on the left to inspect its fraud risk score, highlighted warning signs, and safety recommendations.</p>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

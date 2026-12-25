@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#060d1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="120" y1="50" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="body" x1="210" y1="68" x2="210" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#102952"/>
+      <stop offset="100%" stop-color="#07132a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="210" cy="180" r="165" fill="url(#glow)"/>
+  <!-- Orbit rings -->
+  <circle cx="210" cy="180" r="142" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <circle cx="210" cy="180" r="118" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.35"/>
+  <!-- Shield -->
+  <path d="M210 56L114 96V174C114 236.5 154.5 286 210 304C265.5 286 306 236.5 306 174V96L210 56Z" fill="url(#rim)" fill-opacity="0.9"/>
+  <path d="M210 68L125 103.5V173C125 229.5 161 273.5 210 290C259 273.5 295 229.5 295 173V103.5L210 68Z" fill="url(#body)"/>
+  <!-- Radar arcs inside shield -->
+  <circle cx="210" cy="176" r="56" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="210" cy="176" r="36" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.5"/>
+  <!-- Central shield check -->
+  <path d="M180 177L201 198L244 152" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nodes -->
+  <circle cx="92" cy="126" r="6" fill="#2dd4bf"/>
+  <circle cx="328" cy="122" r="5" fill="#38bdf8"/>
+  <circle cx="318" cy="248" r="6" fill="#2dd4bf"/>
+  <circle cx="102" cy="244" r="5" fill="#38bdf8"/>
+  <!-- Connector lines -->
+  <path d="M98 128L125 140" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M323 125L295 140" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M312 245L284 226" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M107 241L136 226" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Floating badge chips -->
+  <rect x="26" y="164" width="76" height="28" rx="14" fill="#0d2244" stroke="#2dd4bf" stroke-opacity="0.6"/>
+  <text x="64" y="182" text-anchor="middle" fill="#ccfbf1" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">OTP Guard</text>
+  <rect x="318" y="164" width="80" height="28" rx="14" fill="#0d2244" stroke="#38bdf8" stroke-opacity="0.6"/>
+  <text x="358" y="182" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">URL Check</text>
+  <rect x="160" y="318" width="100" height="26" rx="13" fill="#0d2244" stroke="#14b8a6" stroke-opacity="0.7"/>
+  <text x="210" y="335" text-anchor="middle" fill="#99f6e4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">100% Offline</text>
+</svg>

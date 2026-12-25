@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}URL Scanner{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 data-i18n="url_page_title">{{ t.url_page_title }}</h1>
+  <p data-i18n="url_page_subtitle">{{ t.url_page_subtitle }}</p>
+</div>
+
+<div class="notice-banner" data-i18n="url_safe_banner">{{ t.url_safe_banner }}</div>
+
+<div class="scanner-grid">
+  <!-- Input Panel -->
+  <section class="card">
+    <form id="url-scan-form" novalidate>
+      <div id="url-error" class="error-alert hidden" role="alert"></div>
+
+      <div class="form-group">
+        <label for="url-input" class="form-label" data-i18n="url_input_label">{{ t.url_input_label }}</label>
+        <input
+          type="text"
+          id="url-input"
+          class="form-control url-input"
+          maxlength="2048"
+          autocomplete="off"
+          spellcheck="false"
+          data-i18n-placeholder="url_input_placeholder"
+          placeholder="{{ t.url_input_placeholder }}"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="url-scan-btn" class="btn btn-primary" data-i18n="btn_analyze">{{ t.btn_analyze }}</button>
+        <button type="button" id="url-clear-btn" class="btn btn-ghost" data-i18n="btn_clear">{{ t.btn_clear }}</button>
+      </div>
+    </form>
+
+    <div class="samples-bar">
+      <p class="samples-title" data-i18n="btn_try_sample">{{ t.btn_try_sample }}</p>
+      <div class="sample-chips">
+        {% for item in demo_samples.urls %}
+        <button
+          type="button"
+          class="sample-chip"
+          data-sample-url="{{ item.url }}"
+        >
+          <span class="sample-tag {{ item.tag }}">{{ item.tag }}</span>
+          <span>{{ item.label }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="notice-banner warning" style="margin-top: 20px; margin-bottom: 0;">
+      <strong>Important:</strong> Offline structural inspection cannot guarantee that an unknown link is safe. Absence of warning patterns does not replace live threat intelligence or manual verification.
+    </div>
+  </section>
+
+  <!-- Result Panel -->
+  <section class="card" id="url-result-container" aria-live="polite">
+    <div class="result-placeholder">
+      <div class="icon-circle" aria-hidden="true">&#128279;</div>
+      <h3 style="margin: 0 0 6px; color: var(--text-primary);">Safe URL Inspector Ready</h3>
+      <p style="margin: 0;">Enter a suspicious link or pick a demo sample to see parsed domain details, warning signs, and a 0–100 risk assessment without ever visiting the site.</p>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

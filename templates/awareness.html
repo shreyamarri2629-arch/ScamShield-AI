@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Safety Awareness Guide{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 data-i18n="nav_awareness">{{ t.nav_awareness }}</h1>
+  <p>Learn how to recognize common digital scams in India and protect yourself, your family, and first-time digital banking users.</p>
+</div>
+
+<div class="grid-2">
+  <div class="card feature-card">
+    <h3>1. Fake KYC / Bank Account Block Alerts</h3>
+    <p>Scammers send urgent SMS or WhatsApp messages claiming your SBI, HDFC, PAN, or SIM KYC expired and will be blocked within hours. Always check inside the official bank app or visit your branch.</p>
+  </div>
+  <div class="card feature-card">
+    <h3>2. OTP, PIN &amp; UPI Collect Traps</h3>
+    <p>Remember: you <strong>never</strong> need to enter a UPI PIN or approve a collect request to <em>receive</em> money or cashback. Anyone asking for an OTP is trying to take access or money.</p>
+  </div>
+  <div class="card feature-card">
+    <h3>3. "Digital Arrest" &amp; Authority Impersonation</h3>
+    <p>Fraudsters pretend to be police, CBI, customs, or courier officers claiming an illegal parcel or warrant exists in your name. Real authorities never conduct arrests over video calls or demand wire transfers.</p>
+  </div>
+  <div class="card feature-card">
+    <h3>4. Instant Loan &amp; Processing Fee Scams</h3>
+    <p>Offers promising guaranteed loans with zero documents or no CIBIL check often demand upfront "processing fees" or malicious APK installs. Use only RBI-registered lenders.</p>
+  </div>
+  <div class="card feature-card">
+    <h3>5. Part-Time Job &amp; Prepaid Task Scams</h3>
+    <p>Messages promising ₹3,000–₹8,000 daily for liking videos or rating apps start with small payouts and later trap victims into sending large "task deposits" on Telegram.</p>
+  </div>
+  <div class="card feature-card">
+    <h3>6. Remote Access Apps &amp; Fake APKs</h3>
+    <p>Never install AnyDesk, TeamViewer, or unknown <code>.apk</code> files sent over chat by someone claiming to be "customer support". They can read OTPs and control your banking apps.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="card">
+    <h2 style="margin-top: 0;">Quick 5-Point Verification Checklist</h2>
+    <ul class="clean-list">
+      <li><strong>Pause on urgency:</strong> Messages shouting "IMMEDIATELY", "within 2 hours", or "FINAL WARNING" are engineered to bypass calm thinking.</li>
+      <li><strong>Inspect the domain carefully:</strong> Check the root domain right before <code>/</code> (for example, <code>sbi-login.evil.xyz</code> belongs to <code>evil.xyz</code>, not SBI).</li>
+      <li><strong>Never trust caller ID alone:</strong> Call back using the official customer care number printed on your debit card or official website.</li>
+      <li><strong>Protect your credentials:</strong> Never share OTP, MPIN, ATM PIN, CVV, Aadhaar copies, or passwords via SMS, chat, or forms from unknown links.</li>
+      <li><strong>Help your family stay aware:</strong> Share these warning signs in Kannada, Hindi, and English with elders and first-time smartphone users.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="helpline-banner">
+    <div>
+      <h3>Emergency Cyber Fraud Reporting (India)</h3>
+      <p>If money was deducted or you accidentally shared credentials, immediately freeze your account with your bank and report on the official portal.</p>
+    </div>
+    <div style="text-align: center;">
+      <div class="helpline-number">1930</div>
+      <div style="font-size: 0.85rem; color: var(--text-secondary);">cybercrime.gov.in • Report within the "Golden Hour"</div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

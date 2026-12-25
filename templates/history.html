@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Scan History{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 data-i18n="history_title">{{ t.history_title }}</h1>
+  <p data-i18n="history_subtitle">{{ t.history_subtitle }}</p>
+</div>
+
+<section class="stats-grid" style="margin-top: 0; margin-bottom: 24px;">
+  <div class="stat-card">
+    <div class="stat-value" id="stat-total-val">{{ stats.total_scans }}</div>
+    <div class="stat-label" data-i18n="stat_total">{{ t.stat_total }}</div>
+  </div>
+  <div class="stat-card risk-high-card">
+    <div class="stat-value" id="stat-high-val">{{ stats.high_risk }}</div>
+    <div class="stat-label" data-i18n="stat_high">{{ t.stat_high }}</div>
+  </div>
+  <div class="stat-card risk-medium-card">
+    <div class="stat-value" id="stat-medium-val">{{ stats.medium_risk }}</div>
+    <div class="stat-label" data-i18n="stat_medium">{{ t.stat_medium }}</div>
+  </div>
+  <div class="stat-card risk-low-card">
+    <div class="stat-value" id="stat-low-val">{{ stats.low_risk }}</div>
+    <div class="stat-label" data-i18n="stat_low">{{ t.stat_low }}</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="filter-group">
+      <button type="button" class="btn btn-primary btn-sm" data-filter-type="" data-i18n="filter_all">{{ t.filter_all }}</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-filter-type="message" data-i18n="filter_message">{{ t.filter_message }}</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-filter-type="url" data-i18n="filter_url">{{ t.filter_url }}</button>
+    </div>
+    <button type="button" id="clear-history-btn" class="btn btn-danger btn-sm" data-i18n="btn_clear_all">{{ t.btn_clear_all }}</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th data-i18n="col_type">{{ t.col_type }}</th>
+          <th data-i18n="col_preview">{{ t.col_preview }}</th>
+          <th data-i18n="col_score">{{ t.col_score }}</th>
+          <th data-i18n="col_risk">{{ t.col_risk }}</th>
+          <th data-i18n="col_date">{{ t.col_date }}</th>
+          <th data-i18n="col_action">{{ t.col_action }}</th>
+        </tr>
+      </thead>
+      <tbody id="history-tbody">
+        {% for row in history %}
+        <tr data-row-id="{{ row.id }}">
+          <td><span class="type-badge">{{ row.scan_type }}</span></td>
+          <td class="preview-cell">
+            {{ row.preview }}
+            {% if row.sensitive_masked %}
+            <span class="masked-chip">Masked</span>
+            {% endif %}
+          </td>
+          <td>{{ row.risk_score }}/100</td>
+          <td><span class="risk-badge {{ row.risk_level }}">{{ row.risk_level }}</span></td>
+          <td>{{ row.created_at }}</td>
+          <td>
+            <button type="button" class="btn btn-danger btn-sm" data-delete-id="{{ row.id }}" data-i18n="btn_delete">{{ t.btn_delete }}</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div id="history-empty-state" class="result-placeholder {% if history %}hidden{% endif %}">
+    <p data-i18n="history_empty">{{ t.history_empty }}</p>
+    <a href="{{ url_for('message_scanner') }}" class="btn btn-primary btn-sm" data-i18n="btn_scan_message">{{ t.btn_scan_message }}</a>
+  </div>
+</section>
+
+{% endblock %}

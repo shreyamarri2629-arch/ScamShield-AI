@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}ScamShield AI — Home{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div>
+    <div class="badge-pill" data-i18n="hero_badge">{{ t.hero_badge }}</div>
+    <h1 data-i18n="hero_title">{{ t.hero_title }}</h1>
+    <p data-i18n="hero_subtitle">{{ t.hero_subtitle }}</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('message_scanner') }}" class="btn btn-primary" data-i18n="btn_scan_message">{{ t.btn_scan_message }}</a>
+      <a href="{{ url_for('url_scanner') }}" class="btn btn-secondary" data-i18n="btn_check_url">{{ t.btn_check_url }}</a>
+      <a href="{{ url_for('awareness_page') }}" class="btn btn-ghost" data-i18n="nav_awareness">{{ t.nav_awareness }}</a>
+    </div>
+    <div class="engine-chip">
+      <span class="dot-live" aria-hidden="true"></span>
+      <span>{{ engine_info.label }}</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="{{ url_for('static', filename='images/hero-shield.svg') }}" alt="ScamShield AI Cybersecurity Shield" />
+  </div>
+</section>
+
+<!-- Local SQLite Stats -->
+<section class="stats-grid" aria-label="Local scan statistics">
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total_scans }}</div>
+    <div class="stat-label" data-i18n="stat_total">{{ t.stat_total }}</div>
+  </div>
+  <div class="stat-card risk-high-card">
+    <div class="stat-value">{{ stats.high_risk }}</div>
+    <div class="stat-label" data-i18n="stat_high">{{ t.stat_high }}</div>
+  </div>
+  <div class="stat-card risk-medium-card">
+    <div class="stat-value">{{ stats.medium_risk }}</div>
+    <div class="stat-label" data-i18n="stat_medium">{{ t.stat_medium }}</div>
+  </div>
+  <div class="stat-card risk-low-card">
+    <div class="stat-value">{{ stats.low_risk }}</div>
+    <div class="stat-label" data-i18n="stat_low">{{ t.stat_low }}</div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section">
+  <div class="section-header">
+    <h2>How ScamShield AI Works</h2>
+    <p>Transparent, explainable fraud-risk analysis that runs 100% locally on your device — no paid APIs and no links ever opened.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card feature-card">
+      <div class="step-number">01</div>
+      <h3>Paste Message or URL</h3>
+      <p>Submit suspicious SMS, WhatsApp texts, loan offers, KYC alerts, or links. Never paste real OTPs, passwords, or bank details.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="step-number">02</div>
+      <h3>Offline NLP + Heuristic Analysis</h3>
+      <p>Combines weighted cybersecurity rules, regex &amp; NLP signals, safe URL parsing, and a local scikit-learn classifier to score risk from 0–100.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="step-number">03</div>
+      <h3>Clear Explanation &amp; Next Steps</h3>
+      <p>Get highlighted warning signs, score breakdown, and practical safety advice in English, Kannada (ಕನ್ನಡ), or Hindi (हिन्दी).</p>
+    </div>
+  </div>
+</section>
+
+<!-- What We Detect -->
+<section class="section">
+  <div class="section-header">
+    <h2>Key Threats Detected</h2>
+    <p>Built around real-world digital fraud patterns affecting citizens and first-time digital banking users.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card feature-card">
+      <h3>OTP &amp; Credential Theft</h3>
+      <p>Flags urgent requests asking for OTPs, passwords, ATM PINs, CVV, or net-banking credentials while recognizing legitimate warning texts.</p>
+    </div>
+    <div class="card feature-card">
+      <h3>Fake KYC &amp; Threat Scams</h3>
+      <p>Detects account-block threats, SIM deactivation alerts, digital arrest fear tactics, and fake electricity or courier notices.</p>
+    </div>
+    <div class="card feature-card">
+      <h3>Suspicious Links &amp; Lookalikes</h3>
+      <p>Inspects IP hosts, punycode domains, URL shorteners, embedded '@' tricks, risky TLDs, and brand impersonation without opening links.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Safety Awareness Preview -->
+<section class="section">
+  <div class="helpline-banner">
+    <div>
+      <h3>Golden Rule of Digital Safety</h3>
+      <p>Banks, UPI apps, and government agencies never ask for your OTP, PIN, CVV, or screen-sharing apps. If you suspect cyber fraud in India, report immediately.</p>
+    </div>
+    <div style="text-align: center;">
+      <div class="helpline-number">1930</div>
+      <div style="font-size: 0.85rem; color: var(--text-secondary);">National Cyber Crime Helpline • cybercrime.gov.in</div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
